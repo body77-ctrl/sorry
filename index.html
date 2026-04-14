@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry My Love 💖</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0010 0%, #3d0030 40%, #1a0010 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .fheart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 150, 180, 0.25);
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 92%;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 60px rgba(233, 30, 99, 0.2);
+      animation: cardIn 1s ease-out;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .big-heart {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 0.75rem;
+      animation: pulse 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(233,30,99,0.7));
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.12); }
+    }
+
+    .sorry-text {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ff6fa0;
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 0 20px rgba(255,100,150,0.5);
+    }
+    .sorry-sub {
+      font-size: 14px;
+      color: rgba(255,180,210,0.7);
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .player-wrap {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,150,180,0.2);
+      border-radius: 18px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .song-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      direction: ltr;
+    }
+    .disc {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e91e63, #880e4f);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      animation: spin 6s linear infinite paused;
+    }
+    .disc.playing { animation-play-state: running; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .song-title  { font-size: 14px; color: #ffb3d0; font-weight: 600; text-align: left; }
+    .song-artist { font-size: 12px; color: rgba(255,180,210,0.55); text-align: left; }
+
+    .progress-wrap { margin-bottom: 0.6rem; cursor: pointer; }
+    .progress-bar {
+      width: 100%; height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #e91e63, #ff6fa0);
+      border-radius: 4px; transition: width 0.3s;
+    }
+    .time-row {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: rgba(255,180,210,0.5);
+      margin-top: 4px; direction: ltr;
+    }
+
+    .controls { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 0.75rem; }
+    .ctrl-btn {
+      background: none; border: none;
+      color: rgba(255,180,210,0.7);
+      font-size: 22px; cursor: pointer;
+      transition: all 0.2s; padding: 6px; line-height: 1;
+    }
+    .ctrl-btn:hover { color: #ff6fa0; transform: scale(1.15); }
+    .play-btn {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, #e91e63, #c2185b);
+      border: none; color: white; font-size: 22px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(233,30,99,0.5); transition: all 0.2s;
+    }
+    .play-btn:hover { transform: scale(1.08); box-shadow: 0 0 30px rgba(233,30,99,0.7); }
+
+    .volume-row {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 0.75rem; direction: ltr;
+    }
+    .vol-icon { font-size: 16px; color: rgba(255,180,210,0.6); }
+    input[type=range] {
+      flex: 1; -webkit-appearance: none; height: 3px;
+      background: rgba(255,255,255,0.12); border-radius: 3px; cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 13px; height: 13px;
+      border-radius: 50%; background: #e91e63; cursor: pointer;
+    }
+
+    .bottom-msg { font-size: 15px; color: rgba(255,180,210,0.75); line-height: 1.8; }
+    .bottom-msg span { color: #ff6fa0; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="heartsContainer"></div>
+
+  <div class="card">
+    <span class="big-heart">💖</span>
+    <div class="sorry-text">I'm Sorry My Love</div>
+    <div class="sorry-sub">من قلبي ليكِ 🌹</div>
+
+    <div class="player-wrap">
+      <div class="song-info">
+        <div class="disc" id="disc">🎵</div>
+        <div>
+          <div class="song-title">My Song</div>
+          <div class="song-artist">أغنيتنا الخاصة 🎵</div>
+        </div>
+      </div>
+
+      <!-- ★ الأغنية محددة مباشرة هنا — غيّر my_song.mp3 لو الاسم اختلف -->
+      <audio id="audioPlayer" src="my_song.mp3" preload="auto"></audio>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="rewindBtn">⏮</button>
+        <button class="play-btn" id="playBtn">▶</button>
+        <button class="ctrl-btn" id="forwardBtn">⏭</button>
+      </div>
+
+      <div class="volume-row">
+        <span class="vol-icon">🔈</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1"/>
+        <span class="vol-icon">🔊</span>
+      </div>
+    </div>
+
+    <div class="bottom-msg">
+      آسف يا <span>حبيبتي</span> من كل قلبي 💕<br/>
+      إنتِ أهم حاجة في حياتي ❤️
+    </div>
+  </div>
+
+  <script>
+    // ===== FLOATING HEARTS =====
+    const heartsContainer = document.getElementById('heartsContainer');
+    const heartEmojis = ['💖','💗','💓','💞','🌸','🌹','✨','💕'];
+
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'fheart';
+      el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (14 + Math.random() * 18) + 'px';
+      const dur = 7 + Math.random() * 8;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = (Math.random() * 3) + 's';
+      heartsContainer.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 4) * 1000);
+    }
+    for (let i = 0; i < 8; i++) setTimeout(spawnHeart, i * 400);
+    setInterval(spawnHeart, 900);
+
+    // ===== PLAYER =====
+    const audio         = document.getElementById('audioPlayer');
+    const playBtn       = document.getElementById('playBtn');
+    const disc          = document.getElementById('disc');
+    const progressFill  = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl    = document.getElementById('duration');
+    const volumeSlider  = document.getElementById('volumeSlider');
+    let isPlaying = false;
+
+    function fmtTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return m + ':' + String(sec).padStart(2, '0');
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        playBtn.textContent = '▶';
+        disc.classList.remove('playing');
+      } else {
+        audio.play();
+        playBtn.textContent = '⏸';
+        disc.classList.add('playing');
+      }
+      isPlaying = !isPlaying;
+    });
+
+    document.getElementById('rewindBtn').addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+    });
+    document.getElementById('forwardBtn').addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      progressFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      currentTimeEl.textContent = fmtTime(audio.currentTime);
+    });
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = fmtTime(audio.duration);
+    });
+    audio.addEventListener('ended', () => {
+      isPlaying = false;
+      playBtn.textContent = '▶';
+      disc.classList.remove('playing');
+      progressFill.style.width = '0%';
+      audio.currentTime = 0;
+    });
+
+    document.getElementById('progressWrap').addEventListener('click', e => {
+      if (!audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    });
+
+    volumeSlider.addEventListener('input', () => {
+      audio.volume = volumeSlider.value;
+    });
+  </script>
+</body>
+</html>
